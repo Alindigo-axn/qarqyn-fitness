@@ -5,7 +5,7 @@ import * as React from "react"
 import { BarbellHero, calm, Icon, VisitCalendar } from "./blocks"
 import FinanceBento from "./finance-bento"
 import type { Branch } from "./content"
-import { BRANCHES, BRAND, CLASSES, CONTACT, DEMO_NOTE, FACTS, FAQ, FORMATS, GOAL_IDS, HERO, LOAD, NAV, PERIODS, PERKS, PLANS, PROGRESS, QUIZ, STEPS } from "./content"
+import { BRANCHES, BRAND, CLASSES, CONTACT, DEMO_NOTE, AUTHOR, FACTS, FAQ, FORMATS, GOAL_IDS, HERO, LOAD, NAV, PERIODS, PERKS, PLANS, PROGRESS, QUIZ, STEPS } from "./content"
 
 export type Lead = { name: string; phone: string; interest: string }
 type Ask = (interest?: string) => void
@@ -269,7 +269,8 @@ export default function FitnessClubLanding({ onLead, images = "images/" }: { onL
             <div><h3>Сайт</h3>{NAV.map((n) => <a key={n.href} href={n.href} onClick={(e) => go(e, n.href)}>{n.label}</a>)}</div>
             <div><h3>Филиалы</h3>{BRANCHES.map((b) => <a key={b.id} href="#branches" onClick={(e) => go(e, "#branches")}>{b.name}</a>)}</div>
             <div><h3>Связаться</h3><a href={hello} target="_blank" rel="noopener">WhatsApp</a><button onClick={() => ask()}>Оставить заявку</button></div></div>
-          <div className="legal"><span>© {BRAND}, {new Date().getFullYear()}</span><span>{DEMO_NOTE}</span></div>
+          <div className="legal"><span>© {BRAND}, {new Date().getFullYear()}</span><span>{DEMO_NOTE}</span>
+          <a className="made" href={AUTHOR.href} target="_blank" rel="noopener">{AUTHOR.text}</a></div>
         </div>
       </footer>
       {lead !== null && <LeadForm interest={lead} onLead={onLead} onClose={() => setLead(null)} />}

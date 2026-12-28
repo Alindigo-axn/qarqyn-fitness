@@ -3,6 +3,7 @@
 export const BRAND = "Qarqyn"
 export const CONTACT = { city: "Астана", phone: "+7 700 000 00 00", whatsapp: "77000000000" }
 export const DEMO_NOTE = "Демо-сайт. Название, адреса и цены приведены для примера."
+export const AUTHOR = { text: "Дизайн: Telegram @aimaxn", href: "https://t.me/aimaxn" }
 
 export const NAV = [
   { label: "Филиалы", href: "#branches" },
