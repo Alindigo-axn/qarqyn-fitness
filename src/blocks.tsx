@@ -15,13 +15,14 @@ export const Icon = ({ name, size = 20 }: { name: string; size?: number }) => <s
 
 /* ---------- первый экран: штанга ---------- */
 
-export function BarbellHero({ brand }: { brand: string }) {
+export function BarbellHero({ brand, photo }: { brand: string; photo: string }) {
   const [load, setLoad] = React.useState([{ id: 0, kg: 25 }, { id: 1, kg: 20 }] as Loaded[])
   const [landed, setLanded] = React.useState(load) // то, что уже долетело до упора
   const [base, setBase] = React.useState(discOf(20).color)
   const [waves, setWaves] = React.useState([] as { id: number; color: string; x: number; y: number }[])
   const [lifting, setLifting] = React.useState(false)
   const [touched, setTouched] = React.useState(false)
+  const [flat, setFlat] = React.useState(false) // устройство без 3D
   const host = React.useRef(null as HTMLDivElement | null)
   const scene = React.useRef(null as SceneApi | null)
   const ids = React.useRef(100)
@@ -32,7 +33,11 @@ export function BarbellHero({ brand }: { brand: string }) {
   React.useEffect(() => {
     const el = host.current as HTMLDivElement
     let gone = false
-    import("./barbell-scene").then((m) => { if (!gone) scene.current = m.createScene(el, live.current, { brand: brand.toUpperCase(), plateOf: discOf, onHit: land }) }).catch(() => {})
+    import("./barbell-scene").then((m) => {
+      if (gone) return
+      scene.current = m.createScene(el, live.current, { brand: brand.toUpperCase(), plateOf: discOf, onHit: land })
+      if (!scene.current) setFlat(true)
+    }).catch(() => { if (!gone) setFlat(true) })
     return () => {
       gone = true
       if (scene.current) scene.current.dispose()
@@ -70,7 +75,7 @@ export function BarbellHero({ brand }: { brand: string }) {
   const act = React.useRef({ add, remove, lift })
   act.current = { add, remove, lift }
   React.useEffect(() => {
-    if (touched || calm()) return
+    if (touched || flat || calm()) return
     const steps: [number, () => void][] = [
       [2600, () => act.current.add(10)], [1700, () => act.current.lift(true)], [1900, () => act.current.lift(false)],
       [2200, () => act.current.add(15)], [1700, () => act.current.lift(true)], [2100, () => act.current.lift(false)],
@@ -80,9 +85,10 @@ export function BarbellHero({ brand }: { brand: string }) {
     const next = () => { t = window.setTimeout(() => { if (window.scrollY < window.innerHeight * 0.7 && !document.hidden) { steps[i][1](); i = (i + 1) % steps.length } next() }, steps[i][0]) }
     next()
     return () => { clearTimeout(t); act.current.lift(false) }
-  }, [touched])
+  }, [touched, flat])
 
   const weight = Math.round(300 + Math.min(1, (total - 20) / 200) * 600)
+  if (flat) return <div className="bb bb-flat"><img src={photo} alt="Тренажёрный зал" /></div>
   return (
     <div className="bb" onPointerDownCapture={() => setTouched(true)} onKeyDownCapture={() => setTouched(true)} style={{ backgroundColor: base, color: outer.ink }}>
       {waves.map((w) => <ColorWave key={w.id} color={w.color} at={w.x + "% " + w.y + "%"} onDone={() => { setBase(w.color); setWaves((all) => all.filter((x) => x.id > w.id)) }} />)}

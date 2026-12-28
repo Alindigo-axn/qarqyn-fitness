@@ -201,7 +201,7 @@ export default function FitnessClubLanding({ onLead, images = "images/" }: { onL
           <h1>{HERO.title}</h1>
           <p className="lede">{HERO.text}</p>
           <Cta />
-          <div className="stage"><BarbellHero brand={BRAND} /></div>
+          <div className="stage"><BarbellHero brand={BRAND} photo={images + "hall.jpg"} /></div>
           <ul className="formats">{FORMATS.map((f) => <li key={f.tab}><div><Photo src={f.image} alt={f.alt} /></div><h3>{f.tab}</h3><p>{f.text}</p></li>)}</ul>
         </section>
 
